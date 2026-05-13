@@ -1,0 +1,5 @@
+repositories:
+  pj_moveit2_msgs:
+    type: git
+    url: git@github.com:PrakarnJ/pj_moveit2_msgs.git
+    version: main
