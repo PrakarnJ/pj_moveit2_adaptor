@@ -25,8 +25,8 @@
 #include <moveit/robot_model_loader/robot_model_loader.h>
 #include <moveit/robot_state/robot_state.h>
 #include <stdio.h>
-#include <tf2_eigen/tf2_eigen.h>
-#include <tf2_geometry_msgs/tf2_geometry_msgs.h>
+#include <tf2_eigen/tf2_eigen.hpp>
+#include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
 #include <tf2_ros/static_transform_broadcaster.h>
 #include <tf2_ros/transform_broadcaster.h>
 #include <tf2_ros/transform_listener.h>
@@ -339,3 +339,5 @@ public:
 }  // namespace pj_moveit2_adaptor
 
 #endif  // PJ_MOVEIT2_ADAPTOR__PJ_MOVEIT2_ADAPTOR_HPP_
+
+

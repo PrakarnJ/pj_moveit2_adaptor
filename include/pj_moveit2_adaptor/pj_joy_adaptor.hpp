@@ -16,11 +16,11 @@
 
 #ifndef AF6B3A04_53F5_4B0F_B1BE_D9F7EC9E706E
 #define AF6B3A04_53F5_4B0F_B1BE_D9F7EC9E706E
-#ifndef PJ_MOVEIT2_ADAPTOR__PJ_JOY_ADAPTOR_HPP_
-#define PJ_MOVEIT2_ADAPTOR__PJ_JOY_ADAPTOR_HPP_
+#ifndef PJ_MOVEIT2_ADAPTOR__ARV_JOY_ADAPTOR_HPP_
+#define PJ_MOVEIT2_ADAPTOR__ARV_JOY_ADAPTOR_HPP_
 
-#include <tf2_eigen/tf2_eigen.h>
-#include <tf2_geometry_msgs/tf2_geometry_msgs.h>
+#include <tf2_eigen/tf2_eigen.hpp>
+#include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
 #include <tf2_ros/static_transform_broadcaster.h>
 #include <tf2_ros/transform_broadcaster.h>
 #include <tf2_ros/transform_listener.h>
@@ -138,6 +138,8 @@ private:
 // Register the component with class_loader
 #include <rclcpp_components/register_node_macro.hpp>
 RCLCPP_COMPONENTS_REGISTER_NODE(moveit_servo::PjJoyAdaptor)
-#endif /* PJ_MOVEIT2_ADAPTOR__PJ_JOY_ADAPTOR_HPP_ */
+#endif /* PJ_MOVEIT2_ADAPTOR__ARV_JOY_ADAPTOR_HPP_ */
 
 #endif /* AF6B3A04_53F5_4B0F_B1BE_D9F7EC9E706E */
+
+

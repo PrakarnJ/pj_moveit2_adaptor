@@ -269,7 +269,7 @@ bool PjMoveit2Adaptor::move_to(std::vector<double> msg, std::string str)
   std_msgs::msg::Int64 level;
   level.data = 0;
 
-  success_ = (move_group_.plan(my_plan_) == moveit::planning_interface::MoveItErrorCode::SUCCESS);
+  success_ = (move_group_.plan(my_plan_) == moveit::core::MoveItErrorCode::SUCCESS);
   if (success_) {
     level_pubs_->publish(level);
     RCLCPP_INFO(LOGGER, "Move to %s successed", str.c_str());
@@ -314,7 +314,7 @@ bool PjMoveit2Adaptor::frame_goal(
   move_group_.setPlanningTime(10.0);
   move_group_.setMaxVelocityScalingFactor(POSE_VEL_SCALE_FAC);
   move_group_.setMaxAccelerationScalingFactor(POSE_ACC_SCALE_FAC);
-  success_ = (move_group_.plan(my_plan_) == moveit::planning_interface::MoveItErrorCode::SUCCESS);
+  success_ = (move_group_.plan(my_plan_) == moveit::core::MoveItErrorCode::SUCCESS);
   if (success_) {
     RCLCPP_INFO(LOGGER, "Frame goal : %s", success_ ? "SUCCESS" : "FAILED");
     return true;
@@ -882,7 +882,7 @@ bool PjMoveit2Adaptor::arc_goal(pj_moveit2_msgs::msg::SphericalCoord sph)
   move_group_.setMaxVelocityScalingFactor(DEL_VEL_SCALE_FAC);
   move_group_.setMaxAccelerationScalingFactor(DEL_ACC_SCALE_FAC);
   double fraction =
-    move_group_.computeCartesianPath(waypoints, 0.01, jump_threshold, my_plan_.trajectory_);
+    move_group_.computeCartesianPath(waypoints, 0.01, jump_threshold, my_plan_.trajectory);
   if (fraction) {
     RCLCPP_INFO(LOGGER, "Spherical path %.2f%% acheived", fraction * 100);
     return true;
@@ -944,7 +944,7 @@ bool PjMoveit2Adaptor::delta_goal(geometry_msgs::msg::Point delta, std::string r
   move_group_.setMaxVelocityScalingFactor(DEL_VEL_SCALE_FAC);
   move_group_.setMaxAccelerationScalingFactor(DEL_ACC_SCALE_FAC);
   double fraction =
-    move_group_.computeCartesianPath(waypoints, cart_step_, jump_threshold, my_plan_.trajectory_);
+    move_group_.computeCartesianPath(waypoints, cart_step_, jump_threshold, my_plan_.trajectory);
 
   if (fraction > frac) {
     RCLCPP_INFO(LOGGER, "Cartesian path %.2f%% acheived", fraction * 100);
@@ -984,7 +984,7 @@ bool PjMoveit2Adaptor::pose_goal(geometry_msgs::msg::Pose pose)
   move_group_.setPlanningTime(10.0);
   move_group_.setMaxVelocityScalingFactor(POSE_VEL_SCALE_FAC);
   move_group_.setMaxAccelerationScalingFactor(POSE_ACC_SCALE_FAC);
-  success_ = (move_group_.plan(my_plan_) == moveit::planning_interface::MoveItErrorCode::SUCCESS);
+  success_ = (move_group_.plan(my_plan_) == moveit::core::MoveItErrorCode::SUCCESS);
 
   if (success_) {
     // move_group_.clearPathConstraints();
@@ -1038,7 +1038,7 @@ bool PjMoveit2Adaptor::delta_joint_goal(
   move_group_.setMaxVelocityScalingFactor(JOINT_VEL_SCALE_FAC);
   move_group_.setMaxAccelerationScalingFactor(JOINT_ACC_SCALE_FAC);
 
-  success_ = (move_group_.plan(my_plan_) == moveit::planning_interface::MoveItErrorCode::SUCCESS);
+  success_ = (move_group_.plan(my_plan_) == moveit::core::MoveItErrorCode::SUCCESS);
   if (success_) {
     RCLCPP_INFO(LOGGER, "Joint goal : %s", success_ ? "SUCCESSED" : "FAILED");
     return true;
@@ -1082,13 +1082,13 @@ pj_moveit2_msgs::msg::CheckPlan PjMoveit2Adaptor::check_plan(
   std_msgs::msg::Float64 traj_p;
   std_msgs::msg::Float64 state_p;
   int num;
-  for (int i = 0; i < my_plan_.trajectory_.joint_trajectory.joint_names.size(); i++) {
-    if (my_plan_.trajectory_.joint_trajectory.joint_names[i] == joint_name.data) {
-      num = my_plan_.trajectory_.joint_trajectory.points.size();
-      traj_p.data = my_plan_.trajectory_.joint_trajectory.points[num - 1].positions[i];
+  for (int i = 0; i < my_plan_.trajectory.joint_trajectory.joint_names.size(); i++) {
+    if (my_plan_.trajectory.joint_trajectory.joint_names[i] == joint_name.data) {
+      num = my_plan_.trajectory.joint_trajectory.points.size();
+      traj_p.data = my_plan_.trajectory.joint_trajectory.points[num - 1].positions[i];
       RCLCPP_INFO(
         LOGGER, "trajectory plan '%s' is %f",
-        my_plan_.trajectory_.joint_trajectory.joint_names[i].c_str(), traj_p.data);
+        my_plan_.trajectory.joint_trajectory.joint_names[i].c_str(), traj_p.data);
     }
   }
   for (int i = 0; i < joint_state_name_.size(); i++) {
